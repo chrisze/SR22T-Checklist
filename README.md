@@ -11,12 +11,14 @@ On the first visit the app caches itself on the device; after that it
 opens and runs fully offline. Check marks are stored on the device
 until Reset / Reset All.
 
-Search filters checklist titles across all three tabs at once.
+Search matches checklist titles and section (group) names across
+all three tabs at once.
 
 ## Icon
 
 Custom clipboard icon (SVG artwork, drawn for this app), published
-both as icon.svg and as apple-touch-icon.png — the standard file name
-iOS looks for. The repo is managed through an API that accepts text
-files only, so the touch icon carries the SVG artwork under the .png
-name; GitHub Pages serves it as image/png and iOS decodes the data.
+as icon.svg (and as apple-touch-icon.png, the standard file name iOS
+looks for). The repo is managed through an API that accepts text files
+only, so a real binary PNG cannot be committed — and iOS rejects SVG
+bytes served as a PNG. The page's apple-touch-icon therefore points to
+images.weserv.nl, which renders icon.svg to a genuine 180x180 PNG.
