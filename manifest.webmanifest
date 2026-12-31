@@ -1,0 +1,19 @@
+{
+  "name": "SR22T Checklists",
+  "short_name": "Checklists",
+  "description": "Cirrus SR22T G7 /w FIKI checklists - Normal, Abnormal, Emergency. Works offline.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#17334d",
+  "theme_color": "#17334d",
+  "icons": [
+    {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/OpenMoji-color_1F4CB.svg/960px-OpenMoji-color_1F4CB.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20180524194314",
+      "sizes": "960x960",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
