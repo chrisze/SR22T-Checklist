@@ -35,6 +35,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 /* ---------- list ---------- */
 .secthead{background:#e9eff4;color:#63798c;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:14px 16px 10px;border-bottom:1px solid #d7dfe6;}
 .secthead .cat{float:right;letter-spacing:.03em;}
+.secthead.t-abnormal{background:#f7e2a0;color:#7a5b12;}
+.secthead.t-emergency{background:#f6c5bf;color:#8c2f28;}
+.comment.t-abnormal{background:#f7e2a0;color:#7a5b12;}
+.comment.t-emergency{background:#f6c5bf;color:#8c2f28;}
 .row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;border-bottom:1px solid #dde3e8;padding:15px 16px;font-size:17px;cursor:pointer;color:#111;}
 .row .grow{flex:1;min-width:0;}
 .row .sub{display:block;font-size:13px;color:#7c8a96;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -109,8 +113,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/OpenMoji-color_1F4CB.svg/960px-OpenMoji-color_1F4CB.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20180524194314">
-<link rel="icon" type="image/png" href="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/OpenMoji-color_1F4CB.svg/960px-OpenMoji-color_1F4CB.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20180524194314">
+<link rel="apple-touch-icon" href="https://images.weserv.nl/?url=chrisze.github.io/SR22T-Checklist/icon.svg&amp;w=512&amp;h=512&amp;fit=cover&amp;output=png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <meta name="apple-mobile-web-app-title" content="Checklists">
 </head>
 <body>
@@ -143,7 +147,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 <div class="view" id="detailView">
   <div class="detailhead">
     <div class="bar">
-      <button class="backbtn" id="backBtn">‹ Checklists</button>
+      <button class="backbtn" id="backBtn">‹ Back</button>
       <div class="hgroup">
         <div class="ctitle" id="dTitle"></div>
         <div class="csub" id="dSub"></div>
@@ -237,7 +241,7 @@ function renderList(){
   } else {
     const g = DATA.groups.find(x => x.type === state.tab);
     g.sections.forEach(sec => {
-      html += '<div class="secthead">' + esc(sec.title) + '</div>';
+      html += '<div class="secthead' + (g.type !== 'normal' ? ' t-' + g.type : '') + '">' + esc(sec.title) + '</div>';
       sec.checklists.forEach(cl => { html += rowHTML(cl, g.type, ''); });
     });
     $('countNote').textContent = totalChecklists + ' checklists · ' + DATA.name;
@@ -285,7 +289,7 @@ function renderDetail(scrollNow){
         html += '<div class="comment note">' + (it.t ? '<span class="ctitle2">' + esc(it.t) + '</span>' : '') +
           (it.d ? '<span class="cdetail">' + esc(it.d) + '</span>' : '') + '</div>';
       } else {
-        html += '<div class="comment">' + esc(it.t) + (it.d ? '<span class="cdetail">' + esc(it.d) + '</span>' : '') + '</div>';
+        html += '<div class="comment' + (meta.type !== 'normal' ? ' t-' + meta.type : '') + '">' + esc(it.t) + (it.d ? '<span class="cdetail">' + esc(it.d) + '</span>' : '') + '</div>';
       }
     } else {
       const isChecked = set.has(i);

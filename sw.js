@@ -1,5 +1,5 @@
-const CACHE = 'sr22t-checklists-v3';
-const ASSETS = ['./', './index.html', './manifest.webmanifest'];
+const CACHE = 'sr22t-checklists-v5';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
