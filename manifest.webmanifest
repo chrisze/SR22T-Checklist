@@ -10,13 +10,13 @@
   "theme_color": "#17334d",
   "icons": [
     {
-      "src": "https://images.weserv.nl/?url=chrisze.github.io/SR22T-Checklist/icon.svg&w=512&h=512&fit=cover&output=png",
+      "src": "https://images.weserv.nl/?url=chrisze.github.io/SR22T-Checklist/icon-v2.svg&w=512&h=512&fit=cover&output=png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon.svg",
+      "src": "icon-v2.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

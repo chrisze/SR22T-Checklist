@@ -15,7 +15,7 @@ Search filters checklist titles across all three tabs at once.
 
 ## Icon
 
-Custom clipboard icon (icon.svg, drawn for this app). The repo is
+Custom clipboard icon (icon-v2.svg, drawn for this app). The repo is
 managed through an API that accepts text files only, so the PNG that
 iOS needs for the home-screen icon is produced from that SVG at fetch
 time by the public weserv.nl image proxy.
