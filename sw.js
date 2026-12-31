@@ -1,5 +1,5 @@
-const CACHE = 'sr22t-checklists-202701011032';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-202701011032.svg'];
+const CACHE = 'sr22t-checklists-202701011038';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
