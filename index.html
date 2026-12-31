@@ -74,6 +74,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .completebanner{display:none;background:#e5f6ea;color:#1d7a38;font-size:16px;font-weight:700;text-align:center;padding:13px 16px;border-bottom:1px solid #cdeeda;}
 .completebanner.show{display:block;}
 .item{display:flex;gap:12px;width:100%;text-align:left;border:none;border-bottom:1px solid #dde3e8;padding:14px 16px;cursor:pointer;align-items:flex-start;background:#ffffff;}
+.item.tint-abnormal{background:#fff6dc;}
+.item.tint-emergency{background:#fdeceb;}
+.item.tint-normal{background:#ffffff;}
 .item .circle{flex:none;width:27px;height:27px;border:2px solid #aeb9c2;border-radius:50%;margin-top:1px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:700;background:transparent;}
 .item.checked .circle{background:#34a853;border-color:#34a853;}
 .item .main{flex:1;min-width:0;}
@@ -290,7 +293,7 @@ function renderDetail(scrollNow){
       }
     } else {
       const isChecked = set.has(i);
-      html += '<button class="item' + (isChecked ? ' checked' : '') + (i === pointer ? ' current' : '') + (i === flashIdx ? ' flash' : '') + '" data-idx="' + i + '">' +
+      html += '<button class="item tint-' + meta.type + (isChecked ? ' checked' : '') + (i === pointer ? ' current' : '') + (i === flashIdx ? ' flash' : '') + '" data-idx="' + i + '">' +
         '<span class="circle">' + (isChecked ? '✓' : '') + '</span>' +
         '<span class="main"><span class="line"><span class="challenge">' + esc(it.t) + '</span>' +
         (it.d ? '<span class="response">' + esc(it.d) + '</span>' : '') + '</span>' +
