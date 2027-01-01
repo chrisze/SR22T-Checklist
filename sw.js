@@ -1,4 +1,4 @@
-const CACHE = 'sr22t-checklists-202701011318';
+const CACHE = 'sr22t-checklists-202701011321';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -8,6 +8,8 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  const pth = new URL(e.request.url).pathname;
+  if (pth.endsWith('/version.txt') || pth.endsWith('/sw.js')) return; // never cache the version probe or the worker itself
   if (e.request.mode === 'navigate') {
     // Network-first for page loads so updates arrive immediately when
     // online; the cached page is only the offline fallback.
