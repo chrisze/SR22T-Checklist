@@ -157,6 +157,21 @@ function run() {
       '.row.fading carries the fade transition for flash dismissal only');
   });
 
+  test('E12: advisory headers (NOTE/CAUTION/WARNING) are uppercase in data and centered in the note layout', () => {
+    for (const { cl } of srcCls) {
+      for (const it of cl.items) {
+        if (it.type !== 'comment') continue;
+        const t = (it.title || '').trim();
+        if (/^(note|caution|warning)$/i.test(t))
+          assert(t === t.toUpperCase(), `advisory title uppercase in ${cl.title}: ${JSON.stringify(it.title)}`);
+      }
+    }
+    const html = fs.readFileSync(path.join(__dirname, '..', 'pwa', 'index.html'), 'utf8');
+    assert(/\.comment\.note\.adv \.ctitle2\{[^}]*text-align:center[^}]*text-transform:uppercase/.test(html),
+      'adv header rule centers and uppercases the header word');
+    assert(html.indexOf('isAdv') !== -1, 'renderer tags advisory note blocks with the adv class');
+  });
+
   test('E9: .fmd export round-trips against source.json (export_fmd.py --check)', () => {
     const { execFileSync } = require('child_process');
     const out = execFileSync('python3',

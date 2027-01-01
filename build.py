@@ -198,6 +198,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .comment.note{text-align:left;text-transform:none;letter-spacing:0;}
 .comment.bar{text-align:left;}
 .comment.note .ctitle2{font-weight:700;color:#43586a;}
+.comment.note.adv .ctitle2{display:block;text-align:center;text-transform:uppercase;letter-spacing:.04em;}
 /* ---------- linked checklists ---------- */
 .linkbtn{flex:none;width:34px;height:34px;border-radius:50%;background:#17334d;color:#fff;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1;}
 .item.current .linkbtn{background:#fff;color:#00a0e0;}
@@ -666,7 +667,8 @@ function renderDetail(scrollNow){
       const isLong = !it.b && ((it.t && it.t.length > 70) || (it.d && it.d.length > 120));
       const chev = it.l ? '<span class="linkchev">›</span>' : '';
       if(isLong){
-        html += '<div class="comment note' + (meta.type !== 'normal' ? ' t-' + meta.type : '') + (it.m ? ' mi' : '') + (it.l ? ' linked' : '') + '"' + linkAttr + '>' + chev + (it.t ? '<span class="ctitle2">' + esc(it.t) + '</span>' : '') +
+        const isAdv = /^(note|caution|warning)$/i.test((it.t || '').trim());
+        html += '<div class="comment note' + (isAdv ? ' adv' : '') + (meta.type !== 'normal' ? ' t-' + meta.type : '') + (it.m ? ' mi' : '') + (it.l ? ' linked' : '') + '"' + linkAttr + '>' + chev + (it.t ? '<span class="ctitle2">' + esc(it.t) + '</span>' : '') +
           (it.d ? '<span class="cdetail">' + esc(it.d) + '</span>' : '') + '</div>';
       } else {
         html += '<div class="comment' + (it.b ? ' bar' : '') + (meta.type !== 'normal' ? ' t-' + meta.type : '') + (it.m ? ' mi' : '') + (it.l ? ' linked' : '') + '"' + linkAttr + '>' + chev + esc(it.t) + (it.d ? '<span class="cdetail">' + esc(it.d) + '</span>' : '') + '</div>';
