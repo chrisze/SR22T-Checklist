@@ -14,12 +14,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 html,body{height:100%;}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#17334d;color:#111;overscroll-behavior:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
 #split{position:relative;height:100dvh;overflow:hidden;background:#17334d;}
-.view{position:absolute;inset:0;display:flex;flex-direction:column;background:#17334d;visibility:hidden;}
-#listView{visibility:visible;z-index:1;}
-#listView::after{content:'';position:absolute;inset:0;background:rgba(6,17,27,.35);opacity:0;pointer-events:none;transition:opacity .28s ease-out;z-index:5;}
-#split.show-detail #listView::after{opacity:1;}
-#detailView{z-index:2;opacity:0;transform:translateX(48px);visibility:hidden;transition:opacity .28s cubic-bezier(.32,.72,0,1),transform .28s cubic-bezier(.32,.72,0,1),visibility 0s linear .28s;}
-#split.show-detail #detailView{opacity:1;transform:translateX(0);visibility:visible;transition:opacity .28s cubic-bezier(.32,.72,0,1),transform .28s cubic-bezier(.32,.72,0,1);}
+#track{display:flex;width:200%;height:100%;transform:translateX(0);transition:transform .35s cubic-bezier(.32,.72,0,1);}
+#split.show-detail #track{transform:translateX(-50%);}
+.view{position:relative;flex:0 0 50%;min-width:0;display:flex;flex-direction:column;background:#17334d;}
 #detailPlaceholder{display:none;}
 .scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;}
 /* ---------- header ---------- */
@@ -122,10 +119,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 }
 /* ---------- iPad: master / detail, no transition ---------- */
 @media (min-width:768px) and (min-height:601px){
-  #split{display:flex;}
-  #listView,#detailView{position:relative;inset:auto;visibility:visible;opacity:1;transform:none!important;transition:none!important;box-shadow:none;}
+  #track{width:100%;transform:none!important;transition:none;}
   #listView{flex:0 0 375px;border-right:1px solid #0a1622;}
-  #listView::after{display:none;}
   #detailView{flex:1;min-width:0;}
   .backbtn{display:none;}
   #detailView.empty .detailhead,#detailView.empty .scroll,#detailView.empty .bottombar{display:none;}
@@ -141,6 +136,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 <body>
 
 <div id="split">
+<div id="track">
 <div class="view" id="listView">
   <div class="topbar">
     <div class="title">Cirrus SR22T G7 /w FIKI</div>
@@ -188,6 +184,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
     <button class="btn btn-skip" id="dSkip">Skip</button>
     <button class="btn btn-check" id="dCheck">Check</button>
   </div></div>
+</div>
 </div>
 </div>
 
