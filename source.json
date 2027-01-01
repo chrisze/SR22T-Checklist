@@ -5950,6 +5950,33 @@
         "objectId": "85afa3c922bd41059491cc7548bdbe05"
        },
        {
+        "title": "AP/PFD DIF ADC Caution",
+        "objectId": "607277f3c5ad4054b7844d5b7f393431",
+        "items": [
+         {
+          "type": "comment",
+          "detail": "The Autopilot and PFD are using different Air Data Computers.",
+          "objectId": "dcf3d9a46ba2402f9744bb64c7c3a5b8"
+         },
+         {
+          "title": "Select other ADC if installed to compare",
+          "detail": "CHECK",
+          "objectId": "9c40c48b9c4e46909e265f1c13402905",
+          "note": ""
+         },
+         {
+          "title": "Aircraft",
+          "detail": "CONTINUE FLIGHT WITHOUT AUTOPILOT",
+          "objectId": "f27d982f9c1a467d8b06b83afd947484"
+         },
+         {
+          "title": "Standby Instruments",
+          "detail": "MONITOR STANDBY",
+          "objectId": "3aec848e483e455da1ec791e9ee1e5e3"
+         }
+        ]
+       },
+       {
         "title": "AP/PFD DIF AHRS Caution",
         "items": [
          {

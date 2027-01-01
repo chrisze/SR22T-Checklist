@@ -88,11 +88,11 @@ function run() {
     p.setSearch('fire');
     assert(p.rows().length < 79, 'search narrows list');
     p.setSearch('');
-    assertEq(p.rows().length, 78, 'empty query restores abnormal tab list');
+    assertEq(p.rows().length, 79, 'empty query restores abnormal tab list');
     assert(!/Search results/.test(p.document.querySelector('#listContent').textContent), 'no search header after clear');
     p.setSearch('fire');
     p.setSearch('   ');
-    assertEq(p.rows().length, 78, 'whitespace query restores tab list');
+    assertEq(p.rows().length, 79, 'whitespace query restores tab list');
     p.setSearch('');
   });
 
@@ -152,8 +152,8 @@ function run() {
     assertEq(p.errors.length, 0, 'no page errors');
   });
 
-  test('C17: "autopilot" and "ap" -> the 3 AP checklists only (no "approach" prefix collision)', () => {
-    const want = JSON.stringify(['AP MISCOMPARE Caution', 'AP/PFD DIF AHRS Caution', 'AFCS Malfunction (Autopilot, ESP, Trim, Flaps, Throttle, Mixture)']);
+  test('C17: "autopilot" and "ap" -> the 4 AP checklists only (no "approach" prefix collision)', () => {
+    const want = JSON.stringify(['AP MISCOMPARE Caution', 'AP/PFD DIF ADC Caution', 'AP/PFD DIF AHRS Caution', 'AFCS Malfunction (Autopilot, ESP, Trim, Flaps, Throttle, Mixture)']);
     assertEq(JSON.stringify(searchTitles(p, 'autopilot')), want, 'autopilot results');
     assertEq(JSON.stringify(searchTitles(p, 'ap')), want, 'ap results');
     assertEq(p.errors.length, 0, 'no page errors');
