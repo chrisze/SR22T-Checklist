@@ -5929,7 +5929,7 @@
       "title": "Automatic Flight Control System",
       "items": [
        {
-        "title": "AP MISCOMP Caution",
+        "title": "AP MISCOMPARE Caution",
         "items": [
          {
           "title": "Autopilot miscompare, Autopilot is not available.",
@@ -5950,7 +5950,7 @@
         "objectId": "85afa3c922bd41059491cc7548bdbe05"
        },
        {
-        "title": "AP/PFD DIF AHRS",
+        "title": "AP/PFD DIF AHRS Caution",
         "items": [
          {
           "type": "comment",
@@ -6521,7 +6521,7 @@
         "objectId": "26c8a87ab5c44a5f9c85a387670c34d7"
        },
        {
-        "title": "SFD NO-COMPARE Advisory",
+        "title": "SFD NO COMPARE Advisory",
         "items": [
          {
           "title": "SFD NO-COMPARE",

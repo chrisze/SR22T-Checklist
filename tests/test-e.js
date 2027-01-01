@@ -104,8 +104,8 @@ function run() {
       }
     }
     assertEq(JSON.stringify(bad.sort()),
-      JSON.stringify(['AP/PFD DIF AHRS', 'Emergency Landing w/o Power']),
-      'unspaced-slash titles (AP/PFD DIF AHRS is the verbatim CAS annunciation, renamed per Christoph 2027-01-01)');
+      JSON.stringify(['AP/PFD DIF AHRS Caution', 'Emergency Landing w/o Power']),
+      'unspaced-slash titles (AP/PFD DIF AHRS Caution is the verbatim CAS annunciation, renamed per Christoph 2027-01-01)');
   });
 
   test('E7: version.txt matches the baked BUILD_V', () => {
