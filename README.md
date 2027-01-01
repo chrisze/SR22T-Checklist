@@ -1,5 +1,7 @@
 # SR22T Checklists
 
+[![Tests](https://github.com/chrisze/SR22T-Checklist/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/chrisze/SR22T-Checklist/actions/workflows/tests.yml)
+
 Offline web app version of the Cirrus SR22T G7 /w FIKI checklists
 (Normal / Abnormal / Emergency), built from the owner's ForeFlight
 checklist export (.fmd) and audited line by line against the Cirrus
