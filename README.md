@@ -16,7 +16,7 @@ all three tabs at once.
 
 ## Icon
 
-Airplane-over-checklist icon (SVG line artwork on coral red, drawn for this app), published
+Single bold check with underline (SVG line artwork on coral red, drawn for this app), published
 as icon.svg (and as apple-touch-icon.png, the standard file name iOS
 looks for). The repo is managed through an API that accepts text files
 only, so a real binary PNG cannot be committed — and iOS rejects SVG
