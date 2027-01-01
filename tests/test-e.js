@@ -146,6 +146,17 @@ function run() {
       'shown detail view re-enables pointer events');
   });
 
+  test('E11: rows carry no standing background transition (resume-fade fix)', () => {
+    const html = fs.readFileSync(path.join(__dirname, '..', 'pwa', 'index.html'), 'utf8');
+    const rowRule = html.match(/\.row\{[^}]*\}/);
+    assert(rowRule && rowRule[0].indexOf('transition') === -1,
+      'base .row rule has no transition (a standing one fades the iOS resume repaint)');
+    assert(/\.row\.tapped\{[^}]*transition:none/.test(html),
+      '.row.tapped keeps transition:none (flash appears instantly)');
+    assert(/\.row\.fading\{[^}]*transition:background-color \.4s/.test(html),
+      '.row.fading carries the fade transition for flash dismissal only');
+  });
+
   test('E9: .fmd export round-trips against source.json (export_fmd.py --check)', () => {
     const { execFileSync } = require('child_process');
     const out = execFileSync('python3',

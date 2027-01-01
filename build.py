@@ -132,8 +132,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .secthead.inprog::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:9px;vertical-align:2px;}
 .comment.t-abnormal{background:#f7e2a0;color:#7a5b12;}
 .comment.t-emergency{background:#f6c5bf;color:#8c2f28;}
-.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;border-bottom:1px solid #dde3e8;padding:15px 16px;font-size:17px;cursor:pointer;color:#111;transition:background-color .4s ease;}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;border-bottom:1px solid #dde3e8;padding:15px 16px;font-size:17px;cursor:pointer;color:#111;}
 .row.tapped{background:#c9d6e4;transition:none;}
+.row.fading{transition:background-color .4s ease;}
 .row .grow{flex:1;min-width:0;}
 .row .sub{display:block;font-size:13px;color:#7c8a96;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .row .prog{font-size:14px;color:#7c8a96;white-space:nowrap;}
@@ -485,7 +486,7 @@ function renderList(){
       row.classList.add('tapped');
       if(!splitMQ.matches){
         flashRowId = null;
-        setTimeout(() => row.classList.remove('tapped'), 120);
+        setTimeout(() => dismissTap(row), 120);
       }
     } else if(!splitMQ.matches) flashRowId = null;
   }
@@ -793,19 +794,31 @@ clearBtn.addEventListener('pointerdown', e => {
   renderList();
   searchInput.blur();
 });
+/* Dismiss a tap flash with its fade. The fade transition lives only on
+   .fading, armed for the dismissal itself: rows carry no standing
+   background transition, so an iOS resume repaint snaps straight to the
+   row tint instead of fading in from the backdrop (Christoph, 2027-01-01:
+   all rows gray, fading to white, when bringing the app from background). */
+function dismissTap(row){
+  if(!row || !row.classList.contains('tapped')) return;
+  row.classList.add('fading');
+  void row.offsetWidth;
+  row.classList.remove('tapped');
+  setTimeout(() => row.classList.remove('fading'), 450);
+}
 listContent.addEventListener('click', e => {
   const row = e.target.closest('[data-open]');
   if(row){
     /* Highlight only on a real tap that opens a checklist — a touch
        that turns into a scroll never fires click, so rows can no
        longer be left highlighted by scrolling (v43 pointerdown bug). */
-    listContent.querySelectorAll('.row.tapped').forEach(r => r.classList.remove('tapped'));
+    listContent.querySelectorAll('.row.tapped').forEach(r => r.classList.remove('tapped', 'fading'));
     row.classList.add('tapped');
     openChecklist(row.dataset.open, row.dataset.focus);
   }
 });
 listScroll.addEventListener('scroll', () => {
-  if(!splitMQ.matches) listContent.querySelectorAll('.row.tapped').forEach(r => r.classList.remove('tapped'));
+  if(!splitMQ.matches) listContent.querySelectorAll('.row.tapped').forEach(r => r.classList.remove('tapped', 'fading'));
 }, {passive: true});
 detailContent.addEventListener('click', e => {
   const lk = e.target.closest('[data-link]');
