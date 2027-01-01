@@ -537,7 +537,7 @@ const VARIANT_GROUPS = [
   ['pressure','presure'], ['governor','governer'], ['manifold','manafold']
 ];
 const CANON = {};
-VARIANT_GROUPS.forEach(g => g.forEach(w => { CANON[w] = g[0]; }));
+VARIANT_GROUPS.forEach(g => { const head = g.reduce((a, b) => b.length > a.length ? b : a); g.forEach(w => { CANON[w] = head; }); });
 const canonWord = w => CANON[w] || w;
 function searchChecklists(q){
   /* Prefix word matching over canonicalized words: every query word

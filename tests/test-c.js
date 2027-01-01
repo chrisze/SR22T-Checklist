@@ -150,6 +150,13 @@ function run() {
     p.setSearch('');
     assertEq(p.errors.length, 0, 'no page errors');
   });
+
+  test('C17: "autopilot" and "ap" -> the 3 AP checklists only (no "approach" prefix collision)', () => {
+    const want = JSON.stringify(['AP MISCOMP Caution', 'AP / PFD AHRS Caution', 'AFCS Malfunction (Autopilot, ESP, Trim, Flaps, Throttle, Mixture)']);
+    assertEq(JSON.stringify(searchTitles(p, 'autopilot')), want, 'autopilot results');
+    assertEq(JSON.stringify(searchTitles(p, 'ap')), want, 'ap results');
+    assertEq(p.errors.length, 0, 'no page errors');
+  });
 }
 
 module.exports = { run };
