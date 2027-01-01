@@ -1,8 +1,9 @@
 # SR22T Checklists
 
 Offline web app version of the Cirrus SR22T G7 /w FIKI checklists
-(Normal / Abnormal / Emergency), recreated from the owner's ForeFlight
-checklist export (.fmd): 129 checklists, 1,211 steps.
+(Normal / Abnormal / Emergency), built from the owner's ForeFlight
+checklist export (.fmd) and audited line by line against the Cirrus
+SR22T AFM (P/N 44767-001 Rev 1): 172 checklists, 1,722 steps.
 
 ## Use
 
@@ -17,8 +18,7 @@ all three tabs at once.
 ## Icon
 
 Single bold check with underline (SVG line artwork on coral red, drawn for this app), published
-as icon.svg (and as apple-touch-icon.png, the standard file name iOS
-looks for). The repo is managed through an API that accepts text files
+as icon.svg. The repo is managed through an API that accepts text files
 only, so a real binary PNG cannot be committed — and iOS rejects SVG
 bytes served as a PNG. The page's apple-touch-icon therefore points to
 images.weserv.nl, which renders icon.svg to a genuine 180x180 PNG.
