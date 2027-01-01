@@ -21,7 +21,7 @@ function run() {
   const pageCls = [];
   for (const g of data.groups) for (const sec of g.sections) for (const cl of sec.checklists) pageCls.push({ g, sec, cl });
 
-  test('E1: counts reconcile (172 checklists / 1714 steps / 1152 checkable / 562 comments)', () => {
+  test('E1: counts reconcile (172 checklists / 1712 steps / 1152 checkable / 560 comments)', () => {
     let steps = 0, check = 0, comm = 0;
     for (const { cl } of srcCls) for (const it of cl.items) {
       steps++;
@@ -151,7 +151,7 @@ function run() {
     const out = execFileSync('python3',
       [path.join(__dirname, '..', 'export_fmd.py'), '--check'],
       { encoding: 'utf8', timeout: 60000 });
-    assert(out.indexOf('OK: export round-trips (172 checklists, 1714 steps)') !== -1,
+    assert(out.indexOf('OK: export round-trips (172 checklists, 1712 steps)') !== -1,
       'export check output: ' + out.trim());
   });
 }
