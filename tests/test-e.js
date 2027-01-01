@@ -136,6 +136,15 @@ function run() {
     for (const { cl } of pageCls) for (const it of cl.items) if (it.l) pTagged++;
     assertEq(pTagged, 30, 'tagged steps in page data');
   });
+
+  test('E9: .fmd export round-trips against source.json (export_fmd.py --check)', () => {
+    const { execFileSync } = require('child_process');
+    const out = execFileSync('python3',
+      [path.join(__dirname, '..', 'export_fmd.py'), '--check'],
+      { encoding: 'utf8', timeout: 60000 });
+    assert(out.indexOf('OK: export round-trips (172 checklists, 1717 steps)') !== -1,
+      'export check output: ' + out.trim());
+  });
 }
 
 module.exports = { run };
