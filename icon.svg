@@ -15,8 +15,18 @@
   <rect width="512" height="512" fill="url(#z)"/>
   <polygon points="0,348 512,268 512,512 0,512" fill="url(#s)"/>
   <line x1="0" y1="344" x2="512" y2="264" stroke="#121214" stroke-width="14"/>
-  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M110 268 L215 373 L410 138" stroke-width="46"/>
-    <path d="M110 430 H402" stroke-width="30"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#461600" opacity="0.45" transform="translate(0,7)">
+      <path d="M110 268 L215 373 L410 138" stroke-width="46"/>
+      <path d="M110 430 H402" stroke-width="30"/>
+    </g>
+    <g stroke="#FFE2B4" opacity="0.65" transform="translate(0,-5)">
+      <path d="M110 268 L215 373 L410 138" stroke-width="46"/>
+      <path d="M110 430 H402" stroke-width="30"/>
+    </g>
+    <g stroke="#ffffff">
+      <path d="M110 268 L215 373 L410 138" stroke-width="46"/>
+      <path d="M110 430 H402" stroke-width="30"/>
+    </g>
   </g>
 </svg>
