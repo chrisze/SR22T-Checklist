@@ -1,0 +1,24 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build the page from source.json
+        run: python3 build.py
+      - name: Install test dependencies
+        working-directory: tests
+        run: npm ci
+      - name: Run the suite (51 tests)
+        working-directory: tests
+        run: node run-all.js
