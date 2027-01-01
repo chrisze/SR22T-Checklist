@@ -6,15 +6,8 @@
       <stop offset=".62" stop-color="#CF5403"/>
       <stop offset="1" stop-color="#6E2A02"/>
     </linearGradient>
-    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#EEEFF2"/>
-      <stop offset=".55" stop-color="#C4C9D1"/>
-      <stop offset="1" stop-color="#949BA8"/>
-    </linearGradient>
   </defs>
   <rect width="512" height="512" fill="url(#z)"/>
-  <polygon points="0,348 512,268 512,512 0,512" fill="url(#s)"/>
-  <line x1="0" y1="344" x2="512" y2="264" stroke="#121214" stroke-width="14"/>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
     <g stroke="#461600" opacity="0.45" transform="translate(0,7)">
       <path d="M110 268 L215 373 L410 138" stroke-width="46"/>
