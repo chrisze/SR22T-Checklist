@@ -85,8 +85,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 #track{position:relative;height:100%;}
 .view{position:absolute;inset:0;display:flex;flex-direction:column;background:#17334d;visibility:hidden;}
 #listView{visibility:visible;z-index:1;}
-#detailView{z-index:2;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s;}
-#split.show-detail #detailView{opacity:1;visibility:visible;transition:opacity .25s ease;}
+#detailView{z-index:2;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility 0s linear .25s;}
+#split.show-detail #detailView{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s ease;}
 #detailPlaceholder{display:none;}
 .scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;}
 /* Always bounce: when a checklist's content fits the screen exactly,
@@ -285,7 +285,7 @@ body.night #detailPlaceholder{background:#05080b;color:#5f7282;}
 /* ---------- iPad: master / detail, no transition ---------- */
 @media (min-width:768px) and (min-height:601px){
   #track{display:flex;}
-  #listView,#detailView{position:relative;inset:auto;visibility:visible;opacity:1;transition:none;}
+  #listView,#detailView{position:relative;inset:auto;visibility:visible;opacity:1;transition:none;pointer-events:auto;}
   #listView{flex:0 0 375px;border-right:1px solid #0a1622;}
   #detailView{flex:1;min-width:0;}
   .backbtn{display:none;}

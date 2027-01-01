@@ -137,6 +137,14 @@ function run() {
     assertEq(pTagged, 30, 'tagged steps in page data');
   });
 
+  test('E10: hidden detail view cannot intercept touches (scroll-after-Back fix)', () => {
+    const html = fs.readFileSync(path.join(__dirname, '..', 'pwa', 'index.html'), 'utf8');
+    assert(/#detailView\{[^}]*pointer-events:none/.test(html),
+      'base #detailView rule disables pointer events while hidden');
+    assert(/#split\.show-detail #detailView\{[^}]*pointer-events:auto/.test(html),
+      'shown detail view re-enables pointer events');
+  });
+
   test('E9: .fmd export round-trips against source.json (export_fmd.py --check)', () => {
     const { execFileSync } = require('child_process');
     const out = execFileSync('python3',
