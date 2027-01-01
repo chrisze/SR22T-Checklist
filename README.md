@@ -7,6 +7,8 @@ Offline web app version of the Cirrus SR22T G7 /w FIKI checklists
 checklist export (.fmd) and audited line by line against the Cirrus
 SR22T AFM (P/N 44767-001 Rev 1): 172 checklists, 1,714 steps.
 
+<img width="400" alt="SR22T Checklists on the iPhone home screen" src="https://github.com/user-attachments/assets/71b5da8c-1561-49ef-adaa-8081932369b0">
+
 ## Use
 
 Open the site in Safari, then Share -> Add to Home Screen.
