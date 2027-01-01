@@ -440,6 +440,24 @@ function renderList(){
     }
     $('countNote').textContent = results.length + ' of ' + totalChecklists + ' checklists';
   } else {
+    /* In progress: started but unfinished checklists from ALL tabs,
+       floated to the top so an interrupted flow is one tap to resume. */
+    const inProg = [];
+    for(const id in CL){
+      const meta = CL[id], total = checkableIdx(meta.cl).length;
+      if(!total) continue;
+      const n = checkedSet(id).size;
+      if(n > 0 && n < total) inProg.push(meta);
+    }
+    if(inProg.length){
+      html += '<div class="secthead">In progress<span class="cat">' + inProg.length + ' started</span></div>';
+      inProg.forEach(meta => {
+        const sub = meta.label + ' · ' + meta.section;
+        html += '<button class="row tint-' + meta.type + '" data-open="' + meta.cl.id + '">' +
+          '<span class="grow">' + esc(meta.cl.title) + '<span class="chip chip-' + meta.type + '">' + meta.label + '</span>' +
+          '<span class="sub">' + esc(sub) + '</span></span>' + progressHTML(meta.cl.id, meta.cl) + '<span class="chev">›</span></button>';
+      });
+    }
     const g = DATA.groups.find(x => x.type === state.tab);
     g.sections.forEach(sec => {
       html += '<div class="secthead' + (g.type !== 'normal' ? ' t-' + g.type : '') + '">' + esc(sec.title) + '</div>';

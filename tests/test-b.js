@@ -207,6 +207,31 @@ function run() {
     assertEq(p.errors.length, 0, 'no page errors');
   });
 
+  test('B14: in-progress checklists float to the top of the list, across tabs', () => {
+    const p0 = loadPage();
+    p0.clickTab('emergency');
+    const em = p0.rows()[0];
+    const seed = JSON.stringify({ tab: 'normal', checked: { [em.id]: [0] }, open: null });
+    const p = loadPage({ seedLocalStorage: { 'sr22t.checklists.v1': seed } });
+    const heads = Array.from(p.document.querySelectorAll('.secthead')).map(e => e.textContent);
+    assert(heads.some(t => t.indexOf('In progress') === 0), 'In progress header shown on the Normal tab');
+    const ipRow = p.rows().find(r => r.id === em.id);
+    assert(ipRow, 'emergency checklist appears in the list while on the Normal tab');
+    assert(ipRow.el.textContent.indexOf('1/') !== -1, 'in-progress row shows its progress: ' + ipRow.el.textContent);
+    // completing it removes it from the section
+    p.openRow(em.id);
+    for (let guard = 0; guard < 300; guard++) {
+      const it = p.detailItems().find(i => !i.checked);
+      if (!it) break;
+      p.tapIdx(it.idx);
+    }
+    assert(p.detailItems().every(i => i.checked), 'checklist completed');
+    p.back();
+    const heads2 = Array.from(p.document.querySelectorAll('.secthead')).map(e => e.textContent);
+    assert(!heads2.some(t => t.indexOf('In progress') === 0), 'In progress header gone once nothing is started');
+    assertEq(p.errors.length, 0, 'no page errors');
+  });
+
   test('B6: a bogus stored open id is ignored', () => {
     const seed = JSON.stringify({ tab: 'normal', checked: {}, open: 'deadbeefdeadbeefdeadbeefdeadbeef' });
     const p = loadPage({ seedLocalStorage: { 'sr22t.checklists.v1': seed } });
