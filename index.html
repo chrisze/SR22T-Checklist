@@ -14,9 +14,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 html,body{height:100%;}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#17334d;color:#111;overscroll-behavior:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
 #split{position:relative;height:100dvh;overflow:hidden;background:#17334d;}
-#track{display:flex;width:200%;height:100%;transform:translateX(0);transition:transform .35s cubic-bezier(.32,.72,0,1);}
-#split.show-detail #track{transform:translateX(-50%);}
-.view{position:relative;flex:0 0 50%;min-width:0;display:flex;flex-direction:column;background:#17334d;}
+#track{position:relative;height:100%;}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;background:#17334d;visibility:hidden;}
+#listView{visibility:visible;z-index:1;}
+#detailView{z-index:2;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s;}
+#split.show-detail #detailView{opacity:1;visibility:visible;transition:opacity .25s ease;}
 #detailPlaceholder{display:none;}
 .scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;}
 /* ---------- header ---------- */
@@ -119,7 +121,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 }
 /* ---------- iPad: master / detail, no transition ---------- */
 @media (min-width:768px) and (min-height:601px){
-  #track{width:100%;transform:none!important;transition:none;}
+  #track{display:flex;}
+  .view{position:relative;inset:auto;visibility:visible;opacity:1;transition:none;}
   #listView{flex:0 0 375px;border-right:1px solid #0a1622;}
   #detailView{flex:1;min-width:0;}
   .backbtn{display:none;}
@@ -324,15 +327,20 @@ function renderDetail(scrollNow){
   detailContent.innerHTML = html;
   if(scrollNow){
     const target = detailContent.querySelector('.item.flash') || detailContent.querySelector('.item.current');
-    if(target) target.scrollIntoView({block:'center'});
+    if(target) scrollDetailTo(target, false);
     else detailScroll.scrollTop = 0;
   }
   flashIdx = -1;
 }
+function scrollDetailTo(target, smooth){
+  const r = target.getBoundingClientRect(), c = detailScroll.getBoundingClientRect();
+  const top = detailScroll.scrollTop + (r.top - c.top) - (detailScroll.clientHeight - r.height) / 2;
+  detailScroll.scrollTo({top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto'});
+}
 function afterAction(){
   renderDetail(false);
   const target = detailContent.querySelector('.item.current');
-  if(target) target.scrollIntoView({block:'center', behavior:'smooth'});
+  if(target) scrollDetailTo(target, true);
 }
 function tapItem(i){
   const cl = CL[openId].cl, set = checkedSet(openId);
