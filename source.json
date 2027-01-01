@@ -4474,26 +4474,8 @@
          },
          {
           "title": "This includes:",
-          "detail": "",
+          "detail": "Impending Stall Warning\nStall Speed Indication\nStick Shaker Vibration",
           "objectId": "9383e3b9d6af42309a2545084d877490",
-          "type": "comment"
-         },
-         {
-          "title": "Impending Stall Warning",
-          "detail": "",
-          "objectId": "c3999cd684184959b277ea5903ea1556",
-          "type": "comment"
-         },
-         {
-          "title": "Stall Speed Indication",
-          "detail": "",
-          "objectId": "e8dcb0ff97b64f02bce94efd765189ac",
-          "type": "comment"
-         },
-         {
-          "title": "Stick Shaker Vibration",
-          "detail": "",
-          "objectId": "4d87e353132e4c2d8cf001b8b59f6eaf",
           "type": "comment"
          },
          {
