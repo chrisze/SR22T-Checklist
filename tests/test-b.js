@@ -215,6 +215,7 @@ function run() {
     const p = loadPage({ seedLocalStorage: { 'sr22t.checklists.v1': seed } });
     const heads = Array.from(p.document.querySelectorAll('.secthead')).map(e => e.textContent);
     assert(heads.some(t => t.indexOf('In progress') === 0), 'In progress header shown on the Normal tab');
+    assert(p.document.querySelector('.secthead.inprog'), 'In progress header carries the inprog accent class');
     const ipRow = p.rows().find(r => r.id === em.id);
     assert(ipRow, 'emergency checklist appears in the list while on the Normal tab');
     assert(ipRow.el.textContent.indexOf('1/') !== -1, 'in-progress row shows its progress: ' + ipRow.el.textContent);
