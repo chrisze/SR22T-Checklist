@@ -15,14 +15,14 @@ function run() {
   const p = loadPage();
   const all = allChecklists(p);
 
-  test('A0: 172 checklists enumerated across 3 tabs', () => {
-    assertEq(all.length, 172, "total");
+  test('A0: 171 checklists enumerated across 3 tabs', () => {
+    assertEq(all.length, 171, "total");
     assertEq(all.filter(x => x.tab === 'normal').length, 34, 'normal');
-    assertEq(all.filter(x => x.tab === 'abnormal').length, 79, 'abnormal');
+    assertEq(all.filter(x => x.tab === 'abnormal').length, 78, 'abnormal');
     assertEq(all.filter(x => x.tab === 'emergency').length, 59, 'emergency');
   });
 
-  test('A1: sweep — open all 172, title matches, pointer/progress sane, back works', () => {
+  test('A1: sweep — open all 171, title matches, pointer/progress sane, back works', () => {
     for (const c of all) {
       p.clickTab(c.tab);
       p.openRow(c.id);

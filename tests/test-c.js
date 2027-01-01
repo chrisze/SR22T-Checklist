@@ -70,7 +70,8 @@ function run() {
   });
 
   test('C9: abbreviations/synonyms: heading, weather, quantity, lost', () => {
-    assertEq(JSON.stringify(searchTitles(p, 'heading')), JSON.stringify(['HDG MISCOMP Caution']), 'heading -> HDG');
+    // HDG MISCOMP Caution was deleted 2027-01-01 (not in the AFM); 'heading' now resolves via the content fallback
+    assertEq(JSON.stringify(searchTitles(p, 'heading')), JSON.stringify(['Before Taxi', 'Inadvertent IMC Encounter', 'AP/PFD DIF AHRS', 'SFD PITCH MISCOMPARE Caution', 'SFD ROLL MISCOMPARE Caution']), 'heading -> content fallback set');
     assertEq(JSON.stringify(searchTitles(p, 'weather')), JSON.stringify(['Cold Wx Engine Start (DO-LIST)', 'Hot Weather Operation']), 'weather -> Wx + Weather');
     assert(searchTitles(p, 'quantity').includes('OXYGEN QTY LOW Caution'), 'quantity -> QTY');
     const lost = searchTitles(p, 'lost');
@@ -87,11 +88,11 @@ function run() {
     p.setSearch('fire');
     assert(p.rows().length < 79, 'search narrows list');
     p.setSearch('');
-    assertEq(p.rows().length, 79, 'empty query restores abnormal tab list');
+    assertEq(p.rows().length, 78, 'empty query restores abnormal tab list');
     assert(!/Search results/.test(p.document.querySelector('#listContent').textContent), 'no search header after clear');
     p.setSearch('fire');
     p.setSearch('   ');
-    assertEq(p.rows().length, 79, 'whitespace query restores tab list');
+    assertEq(p.rows().length, 78, 'whitespace query restores tab list');
     p.setSearch('');
   });
 
@@ -152,7 +153,7 @@ function run() {
   });
 
   test('C17: "autopilot" and "ap" -> the 3 AP checklists only (no "approach" prefix collision)', () => {
-    const want = JSON.stringify(['AP MISCOMP Caution', 'AP / PFD AHRS Caution', 'AFCS Malfunction (Autopilot, ESP, Trim, Flaps, Throttle, Mixture)']);
+    const want = JSON.stringify(['AP MISCOMP Caution', 'AP/PFD DIF AHRS', 'AFCS Malfunction (Autopilot, ESP, Trim, Flaps, Throttle, Mixture)']);
     assertEq(JSON.stringify(searchTitles(p, 'autopilot')), want, 'autopilot results');
     assertEq(JSON.stringify(searchTitles(p, 'ap')), want, 'ap results');
     assertEq(p.errors.length, 0, 'no page errors');

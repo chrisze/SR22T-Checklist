@@ -5950,7 +5950,7 @@
         "objectId": "85afa3c922bd41059491cc7548bdbe05"
        },
        {
-        "title": "AP / PFD AHRS Caution",
+        "title": "AP/PFD DIF AHRS",
         "items": [
          {
           "type": "comment",
@@ -5977,40 +5977,7 @@
         "objectId": "41213bc0a06542b2a20bd56ba9078314"
        },
        {
-        "title": "HDG MISCOMP Caution",
-        "items": [
-         {
-          "type": "comment",
-          "detail": "For dual AHRS installations, heading difference is greater than 6° between AHRS 1 and AHRS 2.",
-          "objectId": "66b6639e5c854d90889e4d6966f4dab7"
-         },
-         {
-          "title": "Heading",
-          "detail": "CROSS-CHECK AHRS1 AGAINST MAGNETIC  COMPASS",
-          "objectId": "06fffd86e9d34ab1be0fa67aea1d1423"
-         },
-         {
-          "title": "AHRS2",
-          "detail": "SELECT",
-          "objectId": "ba4890621d614f13b8718f1e185891a6",
-          "note": "Press SENSOR softkey on PFD, followed by AHRS2 softkey. Expect USING AHRS2 message on PFD."
-         },
-         {
-          "title": "Heading",
-          "detail": "CROSS-CHECK AHRS2 AGAINST MAGNETIC  COMPASS",
-          "objectId": "6dae54cc830d480e9cca8546d88156bf"
-         },
-         {
-          "title": "AHRS",
-          "detail": "SELECT MORE RELIABLE",
-          "objectId": "e193a4ce97e64b60a2bf53dbfbef5c09",
-          "note": "Press SENSOR softkey, then select the AHRS that provided the most reliable heading indication."
-         }
-        ],
-        "objectId": "0bf04e09826446df9d54706a44712354"
-       },
-       {
-        "title": "HYPOXIA ALERT Caution",
+        "title": "ARE YOU ALERT? (HYPOXIA) Caution",
         "items": [
          {
           "type": "comment",
