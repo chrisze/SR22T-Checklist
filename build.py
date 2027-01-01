@@ -1059,7 +1059,7 @@ Offline web app version of the Cirrus SR22T G7 /w FIKI checklists
 checklist export (.fmd) and audited line by line against the Cirrus
 SR22T AFM (P/N 44767-001 Rev 1): {n_cl} checklists, {n_steps:,} steps.
 
-<img width="400" alt="SR22T Checklists on the iPhone home screen" src="https://github.com/user-attachments/assets/71b5da8c-1561-49ef-adaa-8081932369b0">
+<img width="220" alt="SR22T Checklists app icon" src="icon-1024.png">
 
 ## Features
 
