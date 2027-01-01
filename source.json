@@ -6056,28 +6056,6 @@
           "type": "comment"
          },
          {
-          "title": "Airspeed",
-          "detail": "CROSS-CHECK ADC1 AGAINST STANDBY  AIRSPEED INDICATOR",
-          "objectId": "50ac7d967dfa4f2e82459946796f8e13"
-         },
-         {
-          "title": "ADC2",
-          "detail": "SELECT",
-          "objectId": "37fe2d0557274282bf4bcc8ca0c62bff",
-          "note": "Press SENSOR softkey on PFD, followed by ADC2 softkey. Expect USING ADC2 message on PFD."
-         },
-         {
-          "title": "Airspeed",
-          "detail": "CROSS-CHECK ADC2 AGAINST STANDBY  AIRSPEED INDICATOR",
-          "objectId": "4dd854472e184fe381727cd617f84b13"
-         },
-         {
-          "title": "ADC",
-          "detail": "SELECT MORE RELIABLE",
-          "objectId": "a48a1553d676470aa136d8862e90fe5e",
-          "note": "Press SENSOR softkey, then select the ADC that provided the most reliable airspeed indication."
-         },
-         {
           "title": "Select correct sensor source, if required",
           "detail": "",
           "objectId": "ed2bb609335d41f886d7c79215b232a1"
@@ -6190,29 +6168,6 @@
           "type": "comment"
          },
          {
-          "title": "Pitch",
-          "detail": "CROSS-CHECK AHRS1 AGAINST STANDBY ATTITUDE INDICATOR",
-          "objectId": "0115fece66a847829ea862aaa038d1d4"
-         },
-         {
-          "title": "AHRS2",
-          "detail": "SELECT",
-          "objectId": "f3ef7ecb362848cf94b3ab5d2ae12684",
-          "note": "Press SENSOR softkey on PFD, followed by AHRS2 softkey. Expect USING AHRS2 message on PFD."
-         },
-         {
-          "title": "Pitch",
-          "detail": "CROSS-CHECK AHRS2 AGAINST STANDBY ATTITUDE INDICATOR",
-          "objectId": "16712b640ae645cb96e4c275adfb5514",
-          "note": ""
-         },
-         {
-          "title": "AHRS",
-          "detail": "SELECT MORE RELIABLE",
-          "objectId": "419c4a8c66ee41088a528a8ef17d9f2c",
-          "note": "Press SENSOR softkey, then select the AHRS that provided the most reliable pitch indication."
-         },
-         {
           "title": "UNRELIABLE ADAHRS CIRCUIT BREAKER",
           "detail": "PULL",
           "objectId": "1f6ba8c830da45a79c716d569251991d"
@@ -6298,28 +6253,6 @@
           "detail": "Select PFW mode on GTC 1 or GTC 2 and select SENSORS menu or via PFD softkeys to select PFD air data source.",
           "objectId": "cd4400aadc8946519bdf9895c8554137",
           "type": "comment"
-         },
-         {
-          "title": "Altitude",
-          "detail": "CROSS-CHECK ADC1 AGAINST STANDBY ALTIMETER",
-          "objectId": "dc8776db4ab64c3aa977f98cc8f972ab"
-         },
-         {
-          "title": "ADC2",
-          "detail": "SELECT",
-          "objectId": "6ec7cc1aaddb4cf189e23afbc2e31672",
-          "note": "Press SENSOR softkey on PFD, followed by ADC2 softkey. Expect USING ADC2 message on PFD."
-         },
-         {
-          "title": "Altitude",
-          "detail": "CROSS-CHECK ADC2 AGAINST STANDBY ALTIMETER",
-          "objectId": "037380b585764849a4281929272b2d97"
-         },
-         {
-          "title": "ADC",
-          "detail": "SELECT MORE RELIABLE",
-          "objectId": "402a1cae0088430ead2e1b17de2a50a3",
-          "note": "Press SENSOR softkey, then select the ADC that provided the most reliable altitude indication."
          },
          {
           "title": "Select correct sensor source, if required",
@@ -6469,29 +6402,6 @@
           "detail": "Select PFW mode on GTC 1 or GTC 2 and select SENSORS menu or PFD softkeys to select PFD attitude source.",
           "objectId": "95b14a9bb498425ba02143cca9611594",
           "type": "comment"
-         },
-         {
-          "title": "Roll",
-          "detail": "CROSS-CHECK AHRS1 AGAINST STANDBY ATTITUDE INDICATOR",
-          "objectId": "579914bb54514ccb98f1461781e35134"
-         },
-         {
-          "title": "AHRS2",
-          "detail": "SELECT",
-          "objectId": "910ff28991664f77aa3289a8127e9ef1",
-          "note": "Press SENSOR softkey on PFD, followed by AHRS2 softkey. Expect USING AHRS2 message on PFD."
-         },
-         {
-          "title": "Roll",
-          "detail": "CROSS-CHECK AHRS2 AGAINST STANDBY ATTITUDE INDICATOR",
-          "objectId": "6eab367938624893a27965c7dfd78f86",
-          "note": ""
-         },
-         {
-          "title": "AHRS",
-          "detail": "SELECT MORE RELIABLE",
-          "objectId": "7e00d60afae447248e58ac240d471052",
-          "note": "Press SENSOR softkey, then select the AHRS that provided the most reliable roll indication."
          },
          {
           "title": "UNRELIABLE ADAHRS CIRCUIT BREAKER",
