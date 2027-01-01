@@ -50,7 +50,9 @@ delete or rename the old one in ForeFlight first to avoid duplicates.
 
 ## Icon
 
-Single bold check with underline (SVG line artwork on coral red, drawn for this app), published
+Single bold white check with underline (SVG line artwork) over the
+owner's SR22T paint scheme: metallic Zanzibar Sunset over sterling
+silver with the black swoosh line, drawn for this app. Published
 as icon.svg. The repo is managed through an API that accepts text files
 only, so a real binary PNG cannot be committed — and iOS rejects SVG
 bytes served as a PNG. The page's apple-touch-icon therefore points to
