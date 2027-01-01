@@ -2230,45 +2230,16 @@
           "objectId": "e91dfbce655a4c32963ffd55c0deaf23"
          },
          {
-          "title": "Normal Flow Duration",
-          "detail": "150 Minutes (3.2 gph)",
+          "title": "IPS Maximum Operating Time",
+          "detail": "Normal Flow — 150 Minutes (3.2 gph)\nHigh Flow — 75 Minutes (6.4 gph)\nMaximum Flow — 37.5 Minutes (12.8 gph)",
           "type": "comment",
           "objectId": "4246262806064df69f17a18499e53323"
          },
          {
-          "title": "High Flow Duration",
-          "detail": "75 Minutes (6.4 gph)",
+          "title": "Endurance (at Minimum Dispatch Quantity)",
           "type": "comment",
-          "objectId": "73e5d571f1b543d6874d1a0aa3e1fe49"
-         },
-         {
-          "title": "Maximum Flow Duration",
-          "detail": "37.5 Minutes (12.8 gph)",
-          "type": "comment",
-          "objectId": "e2d8745daf8c4b42beeed0011cfb4f7e"
-         },
-         {
-          "title": "Endurance (at minimum dispatch quantity)",
-          "type": "comment",
-          "objectId": "d48ccfcdcaf44642ab067ae88710eac3"
-         },
-         {
-          "title": "NORM",
-          "detail": "90 Minutes",
-          "type": "comment",
-          "objectId": "f541e160ecda4fe3a502bd9cea3cb60c"
-         },
-         {
-          "title": "HIGH",
-          "detail": "45 Minutes",
-          "type": "comment",
-          "objectId": "7a41cd0cd891494497cff17577f9406e"
-         },
-         {
-          "title": "MAX",
-          "detail": "22.5 Minutes",
-          "type": "comment",
-          "objectId": "6d4a5ddf87c0454698222c80183b90fd"
+          "objectId": "d48ccfcdcaf44642ab067ae88710eac3",
+          "detail": "NORM — 90 Minutes\nHIGH — 45 Minutes\nMAX — 22.5 Minutes"
          }
         ],
         "objectId": "6a1ddbf8deb64f1ea0773375d74bd9e1"

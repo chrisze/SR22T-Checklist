@@ -21,16 +21,16 @@ function run() {
   const pageCls = [];
   for (const g of data.groups) for (const sec of g.sections) for (const cl of sec.checklists) pageCls.push({ g, sec, cl });
 
-  test('E1: counts reconcile (172 checklists / 1722 steps / 1152 checkable / 570 comments)', () => {
+  test('E1: counts reconcile (172 checklists / 1717 steps / 1152 checkable / 565 comments)', () => {
     let steps = 0, check = 0, comm = 0;
     for (const { cl } of srcCls) for (const it of cl.items) {
       steps++;
       if (it.type === 'comment') comm++; else check++;
     }
     assertEq(srcCls.length, 172, "source checklists");
-    assertEq(steps, 1722, "source steps");
+    assertEq(steps, 1717, "source steps");
     assertEq(check, 1152, "source checkable");
-    assertEq(comm, 570, 'source comments');
+    assertEq(comm, 565, 'source comments');
     let pSteps = 0, pCheck = 0, pComm = 0;
     for (const { cl } of pageCls) for (const it of cl.items) {
       pSteps++;
@@ -68,7 +68,7 @@ function run() {
       }
     }
     assertEq(dup, 0, 'duplicate objectIds');
-    assertEq(ids.size, 172 + 1722, "total unique ids");
+    assertEq(ids.size, 172 + 1717, "total unique ids");
   });
 
   test('E4: no empty titles where content is required', () => {

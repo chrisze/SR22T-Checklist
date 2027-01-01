@@ -3,7 +3,7 @@
 import json, pathlib, datetime
 
 SRC = pathlib.Path(__file__).parent / 'source.json'
-OUT = pathlib.Path.home() / 'workspace/your_files/SR22T-Checklists.html'
+OUT = pathlib.Path(__file__).parent.parent / 'your_files/SR22T-Checklists.html'
 
 obj = json.load(open(SRC))
 payload = obj['payload']
@@ -862,6 +862,7 @@ if(DIAG_ENABLED) $('countNote').addEventListener('click', () => {
 """
 
 html = HTML.replace('__NAME__', name).replace('__DATA__', data_json).replace('__VERSION__', str(BUILD_V))
+OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(html, encoding='utf-8')
 print(f"Wrote {OUT} ({OUT.stat().st_size/1024:.0f} KB)")
 print(f"checklists={n_cl} steps={n_steps} checkable={n_check} comments={n_comment}")
@@ -870,7 +871,7 @@ for g in groups:
     print(g['type'], 'sections', len(g['sections']), 'checklists', c)
 
 # ---------------- PWA site for GitHub Pages ----------------
-PWA = pathlib.Path.home() / 'workspace/checklist-page/pwa'
+PWA = pathlib.Path(__file__).parent / 'pwa'
 PWA.mkdir(parents=True, exist_ok=True)
 
 ICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
