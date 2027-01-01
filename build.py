@@ -1061,6 +1061,9 @@ SR22T AFM (P/N 44767-001 Rev 1): {n_cl} checklists, {n_steps:,} steps.
 
 <img width="220" alt="SR22T Checklists app icon" src="icon-1024.png">
 
+**Try it on your iPhone:** https://chrisze.github.io/SR22T-Checklist/
+(open the link in Safari, then Share -> Add to Home Screen)
+
 ## Features
 
 - Works fully offline once added to the iPhone Home Screen
