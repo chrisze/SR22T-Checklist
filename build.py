@@ -534,7 +534,8 @@ const VARIANT_GROUPS = [
   ['airplane','aircraft'], ['windshield','windscreen'],
   ['tire','tires','tyre','tyres'], ['oxygen','o2','oxigen'],
   ['volts','voltage'], ['speed','airspeed'],
-  ['pressure','presure'], ['governor','governer'], ['manifold','manafold']
+  ['pressure','presure'], ['governor','governer'], ['manifold','manafold'],
+  ['surge','surging']
 ];
 const CANON = {};
 VARIANT_GROUPS.forEach(g => { const head = g.reduce((a, b) => b.length > a.length ? b : a); g.forEach(w => { CANON[w] = head; }); });
@@ -558,6 +559,26 @@ function searchChecklists(q){
     const ok = words.every(w => tokens.some(t => t.startsWith(w)))
       || (words.length > 1 && tokens.some(t => t.startsWith(canonWord(words.join('')))));
     if(ok) out.push({cl:cl, itemIdx:null, itemTitle:''});
+  })));
+  if(out.length) return out;
+  /* Fallback: no title or section matched — search checklist contents.
+     A checklist matches when every query word is a prefix of some word
+     in its items (challenge, response or note); the first item that
+     contains a query word is reported for the row's "matches:" line
+     and the open-at-item focus. */
+  DATA.groups.forEach(g => g.sections.forEach(sec => sec.checklists.forEach(cl => {
+    const union = [];
+    let firstIdx = null, firstTitle = '';
+    cl.items.forEach((it, idx) => {
+      const hay = norm((it.t || '') + ' ' + (it.d || '') + ' ' + (it.n || '')).split(/[^a-z0-9]+/).filter(Boolean).map(canonWord);
+      const toks = hay.slice();
+      for(let i = 0; i + 1 < hay.length; i++) toks.push(hay[i] + hay[i + 1]);
+      for(const t of toks) union.push(t);
+      if(firstIdx === null && words.some(w => toks.some(t => t.startsWith(w)))){ firstIdx = idx; firstTitle = it.t || ''; }
+    });
+    const ok = words.every(w => union.some(t => t.startsWith(w)))
+      || (words.length > 1 && union.some(t => t.startsWith(canonWord(words.join('')))));
+    if(ok) out.push({cl:cl, itemIdx:firstIdx, itemTitle:firstTitle});
   })));
   return out;
 }
@@ -1060,7 +1081,7 @@ SR22T AFM (P/N 44767-001 Rev 1): {n_cl} checklists, {n_steps:,} steps.
 ## Features
 
 - Works fully offline once added to the iPhone Home Screen
-- One search across all three tabs (Normal / Abnormal / Emergency) — matches checklist titles, section names and item text, and understands word forms, abbreviations and common misspellings ("batery" finds the battery checklists)
+- One search across all three tabs (Normal / Abnormal / Emergency) — matches checklist titles and section names, falls back to searching checklist contents when nothing matches, and understands word forms, abbreviations and common misspellings ("batery" finds the battery checklists)
 - AFM memory items in bold, worded verbatim from the AFM
 - Linked checklists: tap the › button on a step to jump to the referenced checklist; Back returns to the step you came from
 - "In Progress" section: checklists you have started float to the top of the list with their progress

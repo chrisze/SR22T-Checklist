@@ -157,6 +157,16 @@ function run() {
     assertEq(JSON.stringify(searchTitles(p, 'ap')), want, 'ap results');
     assertEq(p.errors.length, 0, 'no page errors');
   });
+
+  test('C18: content fallback — "surge"/"surging" find the 3 checklists whose items mention surging', () => {
+    const want = JSON.stringify(['MANIFOLD PRESSURE Caution', 'MANIFOLD PRESSURE Warning', 'Overboost / Pressure Relief Valve']);
+    assertEq(JSON.stringify(searchTitles(p, 'surging')), want, 'surging results (content fallback)');
+    assertEq(JSON.stringify(searchTitles(p, 'surge')), want, 'surge results (surge/surging variant group)');
+    const rows = p.rows();
+    assert(rows[0].el.textContent.includes('matches:'), 'fallback rows annotate the matching item');
+    assertEq(JSON.stringify(searchTitles(p, 'manifold')), JSON.stringify(['MANIFOLD PRESSURE Caution', 'MANIFOLD PRESSURE Warning', 'Unexpected Loss Of Manifold Pressure (MAP)']), 'title matches do not trigger the fallback');
+    assertEq(p.errors.length, 0, 'no page errors');
+  });
 }
 
 module.exports = { run };
