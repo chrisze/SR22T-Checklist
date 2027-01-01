@@ -517,7 +517,7 @@ const VARIANT_GROUPS = [
   ['heat','heated'], ['running','run','runs'], ['park','parking'],
   ['taxi','taxiing'], ['brief','briefing'], ['open','opening','opened'],
   ['loss','lost'], ['forced','force'], ['ditching','ditch'],
-  ['disagree','disagrees'], ['battery','batteries','battrey'],
+  ['disagree','disagrees'], ['battery','batteries','battrey','batery','bat'],
   ['alternator','alternators','alternater'], ['door','doors'],
   ['sensor','sensors'], ['display','displays'], ['mode','modes'],
   ['system','systems'], ['condition','conditions'], ['level','levels'],

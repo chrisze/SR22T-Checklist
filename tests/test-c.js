@@ -63,6 +63,10 @@ function run() {
     const ice = searchTitles(p, 'ice'), icing = searchTitles(p, 'icing');
     assertEq(JSON.stringify(ice), JSON.stringify(icing), 'ice == icing result set');
     assert(icing.includes('Ice Protection Preflight') && icing.includes('Inadvertent Icing Encounter'), 'icing hits both ice checklists');
+    const bat = searchTitles(p, 'battery');
+    assert(bat.length > 0, 'battery finds checklists');
+    assertEq(JSON.stringify(searchTitles(p, 'batery')), JSON.stringify(bat), 'batery == battery result set');
+    assertEq(JSON.stringify(searchTitles(p, 'bat')), JSON.stringify(bat), 'bat == battery result set');
   });
 
   test('C9: abbreviations/synonyms: heading, weather, quantity, lost', () => {
