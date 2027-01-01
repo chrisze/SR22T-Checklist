@@ -133,6 +133,19 @@ function run() {
     assertEq(p.rows().length, full, 'full list for the current tab restored');
     assertEq(p.errors.length, 0, 'no page errors');
   });
+
+  test('C16: tapping the search box puts the cursor at the END of existing text', () => {
+    const inp = p.$('search');
+    p.setSearch('icing');
+    inp.setSelectionRange(0, 0);
+    inp.dispatchEvent(new p.window.Event('focus', { bubbles: true }));
+    assertEq(inp.selectionStart, 5, 'focus moves the caret to the end');
+    inp.setSelectionRange(1, 1);
+    inp.dispatchEvent(new p.window.Event('click', { bubbles: true }));
+    assertEq(inp.selectionStart, 5, 'click moves the caret to the end');
+    p.setSearch('');
+    assertEq(p.errors.length, 0, 'no page errors');
+  });
 }
 
 module.exports = { run };

@@ -732,6 +732,18 @@ searchInput.addEventListener('blur', () => {
   lv.style.removeProperty('--bandTop');
   lv.style.removeProperty('--dockTop');
 });
+/* Cursor always lands at the END of any existing search text when the
+   box is tapped (Christoph, 2027-01-01): iOS otherwise drops the caret
+   where the tap landed. 'focus' covers the first tap, 'click' covers
+   re-taps while already focused, and the rAF pass runs after iOS's
+   own caret placement so the end position wins. */
+function searchCaretToEnd(){
+  const n = searchInput.value.length;
+  if(n){ try{ searchInput.setSelectionRange(n, n); }catch(e){} }
+}
+function caretEndSoon(){ searchCaretToEnd(); if(window.requestAnimationFrame) requestAnimationFrame(searchCaretToEnd); }
+searchInput.addEventListener('focus', caretEndSoon);
+searchInput.addEventListener('click', caretEndSoon);
 window.addEventListener('scroll', () => {
   if(document.activeElement === searchInput && !splitEl.classList.contains('show-detail') && window.scrollY !== 0) window.scrollTo(0, 0);
 }, {passive: true});
@@ -1021,6 +1033,8 @@ Offline web app version of the Cirrus SR22T G7 /w FIKI checklists
 (Normal / Abnormal / Emergency), built from the owner's ForeFlight
 checklist export (.fmd) and audited line by line against the Cirrus
 SR22T AFM (P/N 44767-001 Rev 1): {n_cl} checklists, {n_steps:,} steps.
+
+<img width="400" alt="SR22T Checklists on the iPhone home screen" src="https://github.com/user-attachments/assets/71b5da8c-1561-49ef-adaa-8081932369b0">
 
 ## Use
 
