@@ -5,7 +5,7 @@
 Offline web app version of the Cirrus SR22T G7 /w FIKI checklists
 (Normal / Abnormal / Emergency), built from the owner's ForeFlight
 checklist export (.fmd) and audited line by line against the Cirrus
-SR22T AFM (P/N 44767-001 Rev 1): 172 checklists, 1,696 steps.
+SR22T AFM (P/N 44767-001 Rev 1): 171 checklists, 1,691 steps.
 
 <img width="220" alt="SR22T Checklists app icon" src="icon-1024.png">
 
