@@ -915,7 +915,22 @@ PWA = pathlib.Path(__file__).parent / 'pwa'
 PWA.mkdir(parents=True, exist_ok=True)
 
 ICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#ED3D55"/>
+  <defs>
+    <linearGradient id="z" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F69E3C"/>
+      <stop offset=".35" stop-color="#E06608"/>
+      <stop offset=".62" stop-color="#CF5403"/>
+      <stop offset="1" stop-color="#6E2A02"/>
+    </linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EEEFF2"/>
+      <stop offset=".55" stop-color="#C4C9D1"/>
+      <stop offset="1" stop-color="#949BA8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#z)"/>
+  <polygon points="0,348 512,268 512,512 0,512" fill="url(#s)"/>
+  <line x1="0" y1="344" x2="512" y2="264" stroke="#121214" stroke-width="14"/>
   <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
     <path d="M110 268 L215 373 L410 138" stroke-width="46"/>
     <path d="M110 430 H402" stroke-width="30"/>
@@ -1077,7 +1092,9 @@ delete or rename the old one in ForeFlight first to avoid duplicates.
 
 ## Icon
 
-Single bold check with underline (SVG line artwork on coral red, drawn for this app), published
+Single bold white check with underline (SVG line artwork) over the
+owner's SR22T paint scheme: metallic Zanzibar Sunset over sterling
+silver with the black swoosh line, drawn for this app. Published
 as icon.svg. The repo is managed through an API that accepts text files
 only, so a real binary PNG cannot be committed — and iOS rejects SVG
 bytes served as a PNG. The page's apple-touch-icon therefore points to
