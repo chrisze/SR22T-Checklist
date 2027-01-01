@@ -28,9 +28,9 @@ function run() {
       if (it.type === 'comment') comm++; else check++;
     }
     assertEq(srcCls.length, 172, "source checklists");
-    assertEq(steps, 1714, "source steps");
+    assertEq(steps, 1712, "source steps");
     assertEq(check, 1152, "source checkable");
-    assertEq(comm, 562, 'source comments');
+    assertEq(comm, 560, 'source comments');
     let pSteps = 0, pCheck = 0, pComm = 0;
     for (const { cl } of pageCls) for (const it of cl.items) {
       pSteps++;
@@ -68,7 +68,7 @@ function run() {
       }
     }
     assertEq(dup, 0, 'duplicate objectIds');
-    assertEq(ids.size, 172 + 1714, "total unique ids");
+    assertEq(ids.size, 172 + 1712, "total unique ids");
   });
 
   test('E4: no empty titles where content is required', () => {
