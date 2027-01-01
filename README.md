@@ -15,7 +15,7 @@ SR22T AFM (P/N 44767-001 Rev 1): 172 checklists, 1,714 steps.
 ## Features
 
 - Works fully offline once added to the iPhone Home Screen
-- One search across all three tabs (Normal / Abnormal / Emergency) — matches checklist titles, section names and item text, and understands word forms, abbreviations and common misspellings ("batery" finds the battery checklists)
+- One search across all three tabs (Normal / Abnormal / Emergency) — matches checklist titles and section names, falls back to searching checklist contents when nothing matches, and understands word forms, abbreviations and common misspellings ("batery" finds the battery checklists)
 - AFM memory items in bold, worded verbatim from the AFM
 - Linked checklists: tap the › button on a step to jump to the referenced checklist; Back returns to the step you came from
 - "In Progress" section: checklists you have started float to the top of the list with their progress
