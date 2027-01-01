@@ -110,7 +110,7 @@ function run() {
     assertEq(p2.errors.length, 0, 'no page errors');
   });
 
-  test('B8: linked step jumps to the target; Back returns to the referring step', () => {
+  test('B8: landing step offers Ditching + Emergency Landing chooser; choice jumps; Back returns', () => {
     const p = loadPage();
     p.clickTab('emergency');
     const row = p.rows().find(r => r.title === 'Engine Failure in Flight');
@@ -120,6 +120,11 @@ function run() {
     const link = p.document.querySelector('#detailContent .linkbtn[data-link]');
     assert(link, 'link pill rendered on the referral step');
     link.click();
+    assert(p.$('chooser').classList.contains('show'), 'chooser sheet shown');
+    const opts = Array.from(p.document.querySelectorAll('#chooserList .opt'));
+    assertEq(opts.length, 2, 'two options offered');
+    assert(opts.some(o => o.textContent.includes('Ditching')), 'Ditching offered');
+    opts.find(o => o.textContent.includes('Emergency Landing w/o Power')).click();
     assertEq(p.dTitle(), 'Emergency Landing w/o Power', 'jumped to linked checklist');
     p.back();
     assertEq(p.dTitle(), 'Engine Failure in Flight', 'Back returns to the referring checklist');
