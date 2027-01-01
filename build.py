@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build a single self-contained offline HTML checklist page from the decrypted ForeFlight .fmd JSON (/tmp/pt.json)."""
-import json, pathlib, datetime
+import json, pathlib, datetime, re
 
 SRC = pathlib.Path(__file__).parent / 'source.json'
 OUT = pathlib.Path(__file__).parent.parent / 'your_files/SR22T-Checklists.html'
@@ -49,13 +49,20 @@ for g in payload['groups']:
 data = {'name': name, 'groups': groups}
 data_json = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
-# Monotonic build version: baked into the page, written to version.txt,
-# shown in the list header. The page probes version.txt whenever it
-# comes to the foreground and reloads itself when the server is newer
-# (the fix that worked on the Tank Switch / fuel tracker page, v11).
+# Build version scheme (Christoph, 2027-01-01): [Julian date].[revision],
+# e.g. 27001.1 = first build on day 001 of 2027. The revision increments
+# per build within a day and resets to 1 on a new day. Baked into the
+# page as a string, written to version.txt, shown in the list header.
+# The page probes version.txt whenever it comes to the foreground and
+# reloads itself when the server's version string differs.
 VF = pathlib.Path(__file__).parent / 'VERSION'
-BUILD_V = (int(VF.read_text().strip()) + 1) if VF.exists() else 1
-VF.write_text(str(BUILD_V))
+_now = datetime.datetime.now()
+_julian = '%02d%03d' % (_now.year % 100, _now.timetuple().tm_yday)
+_prev = VF.read_text().strip() if VF.exists() else ''
+_m = re.match(r'^(\d{5})\.(\d+)$', _prev)
+_rev = int(_m.group(2)) + 1 if (_m and _m.group(1) == _julian) else 1
+BUILD_V = '%s.%d' % (_julian, _rev)
+VF.write_text(BUILD_V)
 
 HTML = r"""<!DOCTYPE html>
 <html lang="en">
@@ -882,7 +889,7 @@ if(DIAG_ENABLED) $('countNote').addEventListener('click', () => {
 </html>
 """
 
-html = HTML.replace('__NAME__', name).replace('__DATA__', data_json).replace('__VERSION__', str(BUILD_V))
+html = HTML.replace('__NAME__', name).replace('__DATA__', data_json).replace('__VERSION__', "'" + BUILD_V + "'")
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(html, encoding='utf-8')
 print(f"Wrote {OUT} ({OUT.stat().st_size/1024:.0f} KB)")
@@ -937,7 +944,7 @@ pwa_html = pwa_html.replace('</body>', (
     "  function __probe(){\n"
     "    if(!navigator.onLine) return;\n"
     "    fetch('version.txt', {cache:'no-store'}).then(function(r){ return r.text(); }).then(function(t){\n"
-    "      var v = parseInt(t, 10);\n"
+    "      var v = t.trim();\n"
     "      if(v && v === BUILD_V){ try{ sessionStorage.removeItem('sr22t.reloading'); }catch(e){} }\n"
     "      else if(v && v !== BUILD_V && !sessionStorage.getItem('sr22t.reloading')){\n"
     "        try{ sessionStorage.setItem('sr22t.reloading', '1'); }catch(e){}\n"

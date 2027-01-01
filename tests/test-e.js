@@ -5,9 +5,9 @@ const path = require('path');
 const { suite, test, assert, assertEq } = require('./harness');
 
 function extractData(html) {
-  const m = html.match(/const DATA = (\{.*\});\nconst BUILD_V = (\d+);/s);
+  const m = html.match(/const DATA = (\{.*\});\nconst BUILD_V = '([0-9]+\.[0-9]+)';/s);
   if (!m) throw new Error('DATA block not found in built page');
-  return { data: JSON.parse(m[1]), buildV: Number(m[2]) };
+  return { data: JSON.parse(m[1]), buildV: m[2] };
 }
 
 function run() {
@@ -110,9 +110,10 @@ function run() {
 
   test('E7: version.txt matches the baked BUILD_V', () => {
     const vt = fs.readFileSync(path.join(__dirname, '..', 'pwa', 'version.txt'), 'utf8').trim();
-    assertEq(Number(vt), buildV, 'version.txt vs BUILD_V');
+    assertEq(vt, buildV, 'version.txt vs BUILD_V');
     const vf = fs.readFileSync(path.join(__dirname, '..', 'VERSION'), 'utf8').trim();
-    assertEq(Number(vf), buildV, 'VERSION file vs BUILD_V');
+    assertEq(vf, buildV, 'VERSION file vs BUILD_V');
+    assert(/^\d{5}\.\d+$/.test(buildV), 'BUILD_V follows the [julian].[revision] scheme: ' + buildV);
   });
 
   test('E8: linked checklists — 30 tagged steps, every target resolves, no self-links', () => {
