@@ -191,6 +191,35 @@ function run() {
       p.back();
     }
   });
+
+  test('D12: audit fixes — MAP bars normal case, mixed-case lists bulleted, condition sentences left-aligned', () => {
+    const fs = require('fs');
+    const path = require('path');
+    const html = fs.readFileSync(path.join(__dirname, '..', 'pwa', 'index.html'), 'utf8');
+    assert(/\.comment\.bar\{[^}]*text-transform:none/.test(html), 'bar-flag blocks render normal case');
+    const p = loadPage();
+    let row = p.rows().find(r => r.title === 'Flight In Icing Conditions (FIKI)');
+    p.openRow(row.id);
+    let blocks = p.detailComments().map(el => el.textContent);
+    assert(blocks.some(t => t.indexOf('• Normal Flow') !== -1), 'FIKI operating-time list bulleted');
+    assert(blocks.some(t => t.indexOf('• NORM') !== -1), 'FIKI endurance list bulleted');
+    p.back();
+    p.clickTab('abnormal');
+    row = p.rows().find(r => r.title === 'Heated Lift Transducer Malfunction');
+    p.openRow(row.id);
+    blocks = p.detailComments().map(el => el.textContent);
+    assert(blocks.some(t => t.indexOf('• Impending Stall Warning') !== -1), 'This includes list bulleted');
+    p.back();
+    row = p.rows().find(r => r.title === 'NO ADC MODES Caution');
+    p.openRow(row.id);
+    assert(p.detailComments()[0].classList.contains('note'), 'NO ADC condition sentence uses the note layout');
+    p.back();
+    p.clickTab('emergency');
+    row = p.rows().find(r => r.title === 'FUEL LOW LEFT Warning');
+    p.openRow(row.id);
+    const cond = p.detailComments().find(el => el.textContent.indexOf('less than 1 gallon') !== -1);
+    assert(cond && cond.classList.contains('note'), 'FUEL LOW condition sentence uses the note layout');
+  });
 }
 
 module.exports = { run };

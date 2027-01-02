@@ -144,6 +144,8 @@ function run() {
       'base #detailView rule disables pointer events while hidden');
     assert(/#split\.show-detail #detailView\{[^}]*pointer-events:auto/.test(html),
       'shown detail view re-enables pointer events');
+    assert(/\.linkbtn\{[^}]*width:44px;height:44px/.test(html), 'link pill is 44px');
+    assert(/\.chevdraw\{[^}]*rotate\(45deg\)/.test(html), 'link chevron is CSS-drawn and centered');
   });
 
   test('E11: rows carry no standing background transition (resume-fade fix)', () => {

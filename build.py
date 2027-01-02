@@ -196,11 +196,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .comment{background:#e9eff4;color:#5f7688;padding:13px 16px;border-bottom:1px solid #d7dfe6;font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-align:center;line-height:1.35;}
 .comment .cdetail{display:block;margin-top:5px;font-weight:400;letter-spacing:0;text-transform:none;font-size:15px;color:#54687a;white-space:pre-wrap;text-align:left;}
 .comment.note{text-align:left;text-transform:none;letter-spacing:0;}
-.comment.bar{text-align:left;}
+.comment.bar{text-align:left;text-transform:none;font-weight:400;letter-spacing:0;}
 .comment.note .ctitle2{font-weight:700;color:#43586a;}
 .comment.note.adv .ctitle2{display:block;text-align:center;text-transform:uppercase;letter-spacing:.04em;}
 /* ---------- linked checklists ---------- */
-.linkbtn{flex:none;width:34px;height:34px;border-radius:50%;background:#17334d;color:#fff;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1;}
+.linkbtn{flex:none;width:44px;height:44px;border-radius:50%;background:#17334d;color:#fff;display:flex;align-items:center;justify-content:center;}
+.linkbtn .chevdraw{width:13px;height:13px;border-top:4px solid currentColor;border-right:4px solid currentColor;transform:translateX(-4.5px) rotate(45deg);}
 .item.current .linkbtn{background:#fff;color:#00a0e0;}
 .comment.linked{cursor:pointer;}
 .comment .linkchev{float:right;font-size:20px;font-weight:700;opacity:.6;margin-left:10px;line-height:1.2;}
@@ -409,10 +410,11 @@ function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&am
 function fmtD(d){
   const lines = String(d).split('\n');
   const capsList = lines.length >= 2 && lines.every(l => !l.trim() || (/[A-Z]/.test(l) && !/[a-z]/.test(l)));
+  const shortList = lines.length >= 2 && lines.every(l => !l.trim() || (l.length <= 45 && !/\.\s*$/.test(l.trim()) && !/^\d+\.\s/.test(l)));
   return lines.map(l => {
     const e = esc(l);
     if (/^\d+\.\s/.test(l)) return '<b>' + e + '</b>';
-    if (capsList && l.trim()) return '• ' + e;
+    if ((capsList || shortList) && l.trim()) return '• ' + e;
     return e;
   }).join('\n');
 }
@@ -676,7 +678,8 @@ function renderDetail(scrollNow){
     if(it.c){
       const isAdvTitle = /^(note|caution|warning)$/i.test((it.t || '').trim());
       const headBody = it.t && it.d && it.t.length <= 70 && !isAdvTitle;
-      const isLong = !it.b && !headBody && ((it.t && it.t.length > 70) || (it.d && it.d.length > 120) || (it.t && !it.d && /\.\s*$/.test(it.t.trim())));
+      const condSentence = it.t && !it.d && !/[:.]\s*$/.test(it.t.trim()) && /\b(is|are)\b|\bless than\b|\bgreater than\b|\bnot available\b|\bnot in\b|\bNot (Set|in)\b/.test(it.t);
+      const isLong = !it.b && !headBody && ((it.t && it.t.length > 70) || (it.d && it.d.length > 120) || (it.t && !it.d && /\.\s*$/.test(it.t.trim())) || condSentence);
       const chev = it.l ? '<span class="linkchev">›</span>' : '';
       if(isLong){
         const isAdv = /^(note|caution|warning)$/i.test((it.t || '').trim());
@@ -692,7 +695,7 @@ function renderDetail(scrollNow){
         '<span class="main"><span class="line"><span class="challenge">' + esc(it.t) + '</span>' +
         (it.d ? '<span class="response">' + esc(it.d) + '</span>' : '') + '</span>' +
         (it.n ? '<span class="note">' + esc(it.n) + '</span>' : '') + '</span>' +
-        (it.l ? '<span class="linkbtn" data-link="' + (Array.isArray(it.l) ? it.l.join(',') : it.l) + '">›</span>' : '') + '</button>';
+        (it.l ? '<span class="linkbtn" data-link="' + (Array.isArray(it.l) ? it.l.join(',') : it.l) + '"><span class="chevdraw"></span></span>' : '') + '</button>';
     }
   });
   detailContent.innerHTML = html;
