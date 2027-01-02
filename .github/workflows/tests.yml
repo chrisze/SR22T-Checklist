@@ -21,6 +21,6 @@ jobs:
       - name: Install test dependencies
         working-directory: tests
         run: npm ci
-      - name: Run the suite (63 tests)
+      - name: Run the suite (64 tests)
         working-directory: tests
         run: node run-all.js
