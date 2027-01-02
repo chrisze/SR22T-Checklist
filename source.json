@@ -1352,28 +1352,9 @@
           "type": "comment"
          },
          {
-          "title": "Turn fuel pump off.",
-          "detail": "",
-          "objectId": "57ae3c9f341e4fb4b0f244c14ae021aa",
-          "type": "comment"
-         },
-         {
-          "title": "Allow fuel to drain from intake tubes.",
-          "detail": "",
-          "objectId": "9bfe98556e2c40a2b419b388dd04ac5d",
-          "type": "comment"
-         },
-         {
-          "title": "Set the mixture control full lean and the power lever full open.",
-          "detail": "",
-          "objectId": "3e22d1402686494d93fe896f7ed9ebd6",
-          "type": "comment"
-         },
-         {
-          "title": "Crank the engine through several revolutions with the starter.",
-          "detail": "",
-          "objectId": "25a7a2608fee4ed2aebb4906f67ca1dc",
-          "type": "comment"
+          "type": "comment",
+          "detail": "1. Turn fuel pump off.\n2. Allow fuel to drain from intake tubes.\n3. Set the mixture control full lean and the power lever full open.\n4. Crank the engine through several revolutions with the starter.",
+          "objectId": "57ae3c9f341e4fb4b0f244c14ae021aa"
          },
          {
           "title": "When engine starts, release starter, retard power lever, and slowly advance the mixture control to FULL RICH position.",
