@@ -210,15 +210,9 @@
           "type": "comment"
          },
          {
-          "title": "In cold weather, remove all frost (polished or not), ice, snow, or slush from fuselage, wing, stabilizers, and control surfaces. Ensure that control surfaces are free of internal ice or debris. Check that wheel fairings are free of snow and ice accumulation.",
+          "title": "In cold weather, remove all frost (polished or not), ice, snow, or slush from fuselage, wing, stabilizers, and control surfaces. Ensure that control surfaces are free of internal ice or debris. Check that wheel fairings are free of snow and ice accumulation. Failure to comply may result in significant aircraft damage, loss of aircraft, and/or loss of life.",
           "detail": "",
           "objectId": "26c86f79d66a4af3b906c1cf8057cee8",
-          "type": "comment"
-         },
-         {
-          "title": "Failure to comply may result in significant aircraft damage, loss of aircraft, and/or loss of life.",
-          "detail": "",
-          "objectId": "efcef061d3524682a499a444ea18dd4e",
           "type": "comment"
          },
          {
