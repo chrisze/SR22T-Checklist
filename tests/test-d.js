@@ -220,6 +220,33 @@ function run() {
     const cond = p.detailComments().find(el => el.textContent.indexOf('less than 1 gallon') !== -1);
     assert(cond && cond.classList.contains('note'), 'FUEL LOW condition sentence uses the note layout');
   });
+
+  test('D13: prose paragraphs are never bold; only short headings over a body are', () => {
+    const fs = require('fs');
+    const path = require('path');
+    const html = fs.readFileSync(path.join(__dirname, '..', 'pwa', 'index.html'), 'utf8');
+    assert(/\.comment\.bar\{[^}]*font-weight:700/.test(html), 'bar-flag cause headers render bold');
+    const p = loadPage();
+    let row = p.rows().find(r => r.title === 'Engine Start (DO-LIST)');
+    p.openRow(row.id);
+    const warm = p.detailComments().find(el => el.textContent.indexOf('If the engine is warm') !== -1);
+    assert(warm, 'warm-engine paragraph found');
+    assert(!warm.querySelector('.ctitle2'), 'title-only prose paragraph is not rendered as a bold title');
+    assert(warm.querySelector('.cbody'), 'title-only prose paragraph renders as body text');
+    p.back();
+    row = p.rows().find(r => r.title === 'Ice Protection Preflight');
+    p.openRow(row.id);
+    const verify = p.detailComments().find(el => el.textContent.indexOf('Verify LH and RH Operation.') !== -1);
+    assert(verify && !verify.querySelector('.ctitle2'), 'verify sentence is not bold');
+    p.back();
+    p.clickTab('emergency');
+    row = p.rows().find(r => r.title === 'Unexpected Loss Of Manifold Pressure (MAP)');
+    p.openRow(row.id);
+    const cause = p.detailComments().find(el => el.textContent.indexOf('1. A leak or rupture') !== -1);
+    assert(cause && cause.classList.contains('bar'), 'MAP cause header keeps the bar-flag layout (bold via CSS)');
+    const sub = p.detailComments().find(el => el.textContent.indexOf('a. This condition does not usually') !== -1);
+    assert(sub && !sub.querySelector('.ctitle2'), 'MAP sub-paragraph is not bold');
+  });
 }
 
 module.exports = { run };
