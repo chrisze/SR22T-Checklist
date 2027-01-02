@@ -406,7 +406,16 @@ const detailContent = $('detailContent'), detailScroll = $('detailScroll');
 const searchInput = $('search'), clearBtn = $('clearSearch');
 
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function fmtD(d){ return esc(d).split('\n').map(function(ln){ return /^\d+\.\s/.test(ln) ? '<b>' + ln + '</b>' : ln; }).join('\n'); }
+function fmtD(d){
+  const lines = String(d).split('\n');
+  const capsList = lines.length >= 2 && lines.every(l => !l.trim() || (/[A-Z]/.test(l) && !/[a-z]/.test(l)));
+  return lines.map(l => {
+    const e = esc(l);
+    if (/^\d+\.\s/.test(l)) return '<b>' + e + '</b>';
+    if (capsList && l.trim()) return '• ' + e;
+    return e;
+  }).join('\n');
+}
 function norm(s){ return String(s||'').toLowerCase(); }
 function checkedSet(id){ return new Set(state.checked[id] || []); }
 function storeChecked(id, set){ state.checked[id] = Array.from(set).sort((a,b)=>a-b); save(); }

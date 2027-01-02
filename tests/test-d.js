@@ -175,6 +175,22 @@ function run() {
     assert(w0.textContent.indexOf('Manifold Pressure High') !== -1, 'warning condition block found');
     assert(!w0.classList.contains('note'), 'warning condition block uses the header layout');
   });
+
+  test('D11: all-caps list details render as bullet items in both takeoff checklists', () => {
+    const p = loadPage();
+    for (const name of ['Before Takeoff (DO-LIST)', 'Takeoff Into Known Ice (DO-LIST)']) {
+      const row = p.rows().find(r => r.title === name);
+      p.openRow(row.id);
+      const blocks = p.detailComments().map(el => el.textContent);
+      const briefing = blocks.find(t => t.indexOf('TYPE & RUNWAY') !== -1);
+      assert(briefing && briefing.indexOf('• TYPE & RUNWAY') !== -1, name + ': briefing lines bulleted');
+      assert(briefing.indexOf('• ABNORMAL/EMERGENCY ACTION') !== -1, name + ': last briefing line bulleted');
+      const finals = blocks.find(t => t.indexOf('WIND CORRECTION') !== -1);
+      assert(finals && finals.indexOf('• FUEL') !== -1, name + ': final items bulleted');
+      assert(finals.indexOf('• WIND CORRECTION') !== -1, name + ': last final item bulleted');
+      p.back();
+    }
+  });
 }
 
 module.exports = { run };
