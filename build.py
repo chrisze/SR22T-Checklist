@@ -665,7 +665,9 @@ function renderDetail(scrollNow){
   cl.items.forEach((it, i) => {
     const linkAttr = it.l ? ' data-link="' + (Array.isArray(it.l) ? it.l.join(',') : it.l) + '"' : '';
     if(it.c){
-      const isLong = !it.b && ((it.t && it.t.length > 70) || (it.d && it.d.length > 120));
+      const isAdvTitle = /^(note|caution|warning)$/i.test((it.t || '').trim());
+      const headBody = it.t && it.d && it.t.length <= 70 && !isAdvTitle;
+      const isLong = !it.b && !headBody && ((it.t && it.t.length > 70) || (it.d && it.d.length > 120) || (it.t && !it.d && /\.\s*$/.test(it.t.trim())));
       const chev = it.l ? '<span class="linkchev">›</span>' : '';
       if(isLong){
         const isAdv = /^(note|caution|warning)$/i.test((it.t || '').trim());

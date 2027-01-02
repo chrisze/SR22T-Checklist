@@ -146,6 +146,35 @@ function run() {
     assert(bolds[0].indexOf('1. Turn fuel pump off.') === 0, 'step 1 bold text');
     assert(bolds[3].indexOf('4. Crank the engine') === 0, 'step 4 bold text');
   });
+
+  test('D9: sentence-style instruction lines use the note layout regardless of length (Ice Protection Preflight verify lines)', () => {
+    const p = loadPage();
+    const row = p.rows().find(r => r.title === 'Ice Protection Preflight');
+    p.openRow(row.id);
+    const verify = p.detailComments().filter(el => el.textContent.indexOf('Verify evidence of deicing fluid') !== -1);
+    assertEq(verify.length, 3, 'three verify-evidence lines');
+    for (const el of verify) assert(el.classList.contains('note'), 'verify-evidence line renders as a note, not a bar');
+    const raise = p.detailComments().filter(el => el.textContent.indexOf('Raise Lift Transducer stall vane.') !== -1);
+    assertEq(raise.length, 1, 'one raise-vane line in this checklist');
+    assert(raise[0].classList.contains('note'), 'raise-vane line renders as a note');
+  });
+
+  test('D10: condition header blocks render identically in sibling Caution/Warning checklists', () => {
+    const p = loadPage();
+    p.clickTab('abnormal');
+    let row = p.rows().find(r => r.title === 'MANIFOLD PRESSURE Caution');
+    p.openRow(row.id);
+    const c0 = p.detailComments()[0];
+    assert(c0.textContent.indexOf('Manifold Pressure High') !== -1, 'caution condition block found');
+    assert(!c0.classList.contains('note'), 'caution condition block uses the header layout');
+    p.back();
+    p.clickTab('emergency');
+    row = p.rows().find(r => r.title === 'MANIFOLD PRESSURE Warning');
+    p.openRow(row.id);
+    const w0 = p.detailComments()[0];
+    assert(w0.textContent.indexOf('Manifold Pressure High') !== -1, 'warning condition block found');
+    assert(!w0.classList.contains('note'), 'warning condition block uses the header layout');
+  });
 }
 
 module.exports = { run };
