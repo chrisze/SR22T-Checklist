@@ -194,7 +194,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 @keyframes flashpulse{0%{box-shadow:inset 0 0 0 3px #f2b544;}100%{box-shadow:inset 0 0 0 0 transparent;}}
 .item.flash{animation:flashpulse 1.4s ease-out 2;}
 .comment{background:#e9eff4;color:#5f7688;padding:13px 16px;border-bottom:1px solid #d7dfe6;font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-align:center;line-height:1.35;}
-.comment .cdetail{display:block;margin-top:5px;font-weight:400;letter-spacing:0;text-transform:none;font-size:15px;color:#54687a;white-space:pre-wrap;}
+.comment .cdetail{display:block;margin-top:5px;font-weight:400;letter-spacing:0;text-transform:none;font-size:15px;color:#54687a;white-space:pre-wrap;text-align:left;}
 .comment.note{text-align:left;text-transform:none;letter-spacing:0;}
 .comment.bar{text-align:left;}
 .comment.note .ctitle2{font-weight:700;color:#43586a;}

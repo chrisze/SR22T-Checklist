@@ -162,6 +162,8 @@ function run() {
     assert(/\.comment\.note\.adv \.ctitle2\{[^}]*text-align:center[^}]*text-transform:uppercase/.test(html),
       'adv header rule centers and uppercases the header word');
     assert(html.indexOf('isAdv') !== -1, 'renderer tags advisory note blocks with the adv class');
+    assert(/\.comment \.cdetail\{[^}]*text-align:left/.test(html),
+      'explanatory note body text is left-aligned in every comment layout');
   });
 
   test('E9: .fmd export round-trips against source.json (export_fmd.py --check)', () => {
