@@ -1340,21 +1340,9 @@
           "type": "comment"
          },
          {
-          "title": "Weak intermittent firing followed by puffs of black smoke from the exhaust indicates over-priming or flooding. Excess fuel can be cleared from the combustion chambers by the following procedure:",
-          "detail": "",
-          "objectId": "794bdecf59b54859b7cfeeb977dfa823",
-          "type": "comment"
-         },
-         {
           "type": "comment",
-          "detail": "1. Turn fuel pump off.\n2. Allow fuel to drain from intake tubes.\n3. Set the mixture control full lean and the power lever full open.\n4. Crank the engine through several revolutions with the starter.",
-          "objectId": "57ae3c9f341e4fb4b0f244c14ae021aa"
-         },
-         {
-          "title": "When engine starts, release starter, retard power lever, and slowly advance the mixture control to FULL RICH position.",
-          "detail": "",
-          "objectId": "d0e2ec02985543b9a0fa59d54bd765ac",
-          "type": "comment"
+          "detail": "Weak intermittent firing followed by puffs of black smoke from the exhaust indicates over-priming or flooding. Excess fuel can be cleared from the combustion chambers by the following procedure:\n\n1. Turn fuel pump off.\n2. Allow fuel to drain from intake tubes.\n3. Set the mixture control full lean and the power lever full open.\n4. Crank the engine through several revolutions with the starter.\n\nWhen engine starts, release starter, retard power lever, and slowly advance the mixture control to FULL RICH position.",
+          "objectId": "794bdecf59b54859b7cfeeb977dfa823"
          },
          {
           "title": "If the engine is under-primed, especially with a cold soaked engine, it will not fire, and additional priming will be necessary. As soon as the cylinders begin to fire, open the power lever slightly to keep it running. Refer to Cold Weather Operation in this section for additional information regarding cold weather operations.",

@@ -406,6 +406,7 @@ const detailContent = $('detailContent'), detailScroll = $('detailScroll');
 const searchInput = $('search'), clearBtn = $('clearSearch');
 
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtD(d){ return esc(d).split('\n').map(function(ln){ return /^\d+\.\s/.test(ln) ? '<b>' + ln + '</b>' : ln; }).join('\n'); }
 function norm(s){ return String(s||'').toLowerCase(); }
 function checkedSet(id){ return new Set(state.checked[id] || []); }
 function storeChecked(id, set){ state.checked[id] = Array.from(set).sort((a,b)=>a-b); save(); }
@@ -669,9 +670,9 @@ function renderDetail(scrollNow){
       if(isLong){
         const isAdv = /^(note|caution|warning)$/i.test((it.t || '').trim());
         html += '<div class="comment note' + (isAdv ? ' adv' : '') + (meta.type !== 'normal' ? ' t-' + meta.type : '') + (it.m ? ' mi' : '') + (it.l ? ' linked' : '') + '"' + linkAttr + '>' + chev + (it.t ? '<span class="ctitle2">' + esc(it.t) + '</span>' : '') +
-          (it.d ? '<span class="cdetail">' + esc(it.d) + '</span>' : '') + '</div>';
+          (it.d ? '<span class="cdetail">' + fmtD(it.d) + '</span>' : '') + '</div>';
       } else {
-        html += '<div class="comment' + (it.b ? ' bar' : '') + (meta.type !== 'normal' ? ' t-' + meta.type : '') + (it.m ? ' mi' : '') + (it.l ? ' linked' : '') + '"' + linkAttr + '>' + chev + esc(it.t) + (it.d ? '<span class="cdetail">' + esc(it.d) + '</span>' : '') + '</div>';
+        html += '<div class="comment' + (it.b ? ' bar' : '') + (meta.type !== 'normal' ? ' t-' + meta.type : '') + (it.m ? ' mi' : '') + (it.l ? ' linked' : '') + '"' + linkAttr + '>' + chev + esc(it.t) + (it.d ? '<span class="cdetail">' + fmtD(it.d) + '</span>' : '') + '</div>';
       }
     } else {
       const isChecked = set.has(i);

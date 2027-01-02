@@ -31,7 +31,7 @@ function run() {
     assertEq(p.errors.length, 0, 'no page errors: ' + p.errors.join(';'));
   });
 
-  test('D2: longest checklist (Preflight Inspection, 126 items) — check/advance works deep in the list', () => {
+  test('D2: longest checklist (Preflight Inspection, 125 items) — check/advance works deep in the list', () => {
     const p = loadPage();
     p.clickTab('normal');
     const row = p.rows().find(r => r.title === 'Preflight Inspection');
@@ -131,6 +131,20 @@ function run() {
     assertEq(p.rows().length, n, 'search results unchanged by tab click while searching');
     p.setSearch('');
     assertEq(p.rows().length, 34, 'clearing restores the newly selected tab');
+  });
+
+  test('D8: flooded-engine section in Engine Start is one block with the 4 procedure steps bolded', () => {
+    const p = loadPage();
+    const row = p.rows().find(r => r.title === 'Engine Start (DO-LIST)');
+    p.openRow(row.id);
+    const blocks = p.detailComments().filter(el => el.textContent.indexOf('Weak intermittent firing') !== -1);
+    assertEq(blocks.length, 1, 'exactly one block carries the flooded-engine section');
+    const el = blocks[0];
+    assert(el.textContent.indexOf('When engine starts, release starter') !== -1, 'closing paragraph is in the same block');
+    const bolds = Array.from(el.querySelectorAll('.cdetail b')).map(b => b.textContent);
+    assertEq(bolds.length, 4, 'four numbered steps are bolded');
+    assert(bolds[0].indexOf('1. Turn fuel pump off.') === 0, 'step 1 bold text');
+    assert(bolds[3].indexOf('4. Crank the engine') === 0, 'step 4 bold text');
   });
 }
 
